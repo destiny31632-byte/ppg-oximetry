@@ -1,0 +1,4 @@
+run,red,ir,note
+pilot_A,m06_red_7V.csv,m03_ir_9V.csv,예비: 가장 좋은 Red와 IR. 배치가 서로 다름(IR은 차광 전)
+pilot_leak,m04_red_leak.csv,m03_ir_9V.csv,예비: Red 빛 샘 사례
+pilot_weakred,m05_red_7V.csv,m03_ir_9V.csv,예비: Red 신호가 잡음 수준인 사례

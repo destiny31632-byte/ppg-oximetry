@@ -1,0 +1,11 @@
+file,led,mode,red_level,analyze,note
+p01_setup_error.csv,,,,no,가로 1 ms/div(12 ms만 기록) + 프로브 배율 불일치로 34.7 V에서 잘림
+p02_partial_save.csv,,,,no,MTP로 CSV 저장 시 앞 25초만 저장됨. 이후 손가락 이탈로 화면 아래 잘림
+p03_partial_save.csv,,,,no,앞 8초만 저장됨. 세로 약 1 V/div로 해상도 10 mV. 빛 샘으로 2.8 V
+p04_partial_save.csv,,,,no,240초 화면 중 7초만 저장됨. 화면 아래(3.497 V)로 잘림
+m01_ir_5V.csv,ir,onoff,,yes,IR 5 V. 200 mV/div. 빛이 약해 DC 약 160 mV. 맥박 검출 실패
+m02_ir_9V.csv,ir,onoff,,yes,IR 9 V. 200 mV/div. DC 약 173 mV. 맥박 검출 실패
+m03_ir_9V.csv,ir,onoff,,yes,IR 9 V. 배치 조정 후 DC 약 597 mV. 맥박 검출 성공 (테이프 차광 전)
+m04_red_leak.csv,red,onoff,,yes,Red. 빛이 손가락 옆으로 새서 DC 약 2.8 V (빛 샘 사례)
+m05_red_7V.csv,red,onoff,,yes,Red 7 V. 테이프 차광 후 DC 약 167 mV. 맥박이 잡음과 비슷
+m06_red_7V.csv,red,onoff,,yes,Red 7 V. 테이프 차광 후 배치 조정. DC 약 377 mV. 맥박 검출 성공

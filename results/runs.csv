@@ -1,0 +1,4 @@
+﻿run,R_fund,R_fund_min,R_fund_max,SpO2_fund,R_fund_corr,R_fund_corr_min,R_fund_corr_max,SpO2_fund_corr,R_beat,R_beat_min,R_beat_max,SpO2_beat,R_maxmin,R_maxmin_min,R_maxmin_max,SpO2_maxmin,R_noOFF,SpO2_noOFF,HR_red_bpm,HR_ir_bpm,red_file,ir_file,note
+pilot_A,0.9126,0.6696,1.658,87.59,0.8422,0.6225,1.629,89.49,1.009,0.7689,1.758,84.96,1.366,0.9548,1.95,74.62,0.5458,97.1,75.79,75.08,m06_red_7V.csv,m03_ir_9V.csv,예비: 가장 좋은 Red와 IR. 배치가 서로 다름(IR은 차광 전)
+pilot_leak,0.1452,0.1078,0.2627,nan,0.1386,0.1015,0.2579,nan,0.1619,0.1235,0.2609,nan,0.1918,0.1347,0.2514,nan,1.403,73.51,68.99,75.08,m04_red_leak.csv,m03_ir_9V.csv,예비: Red 빛 샘 사례
+pilot_weakred,1.025,0.6098,2.361,84.52,0.7499,0.2125,2.11,91.92,1.219,0.9026,2.87,78.98,1.872,1.368,2.87,58.54,0.2665,nan,75.9,75.08,m05_red_7V.csv,m03_ir_9V.csv,예비: Red 신호가 잡음 수준인 사례
