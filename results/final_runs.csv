@@ -1,0 +1,5 @@
+﻿run,red,ir,red_acdc_pct,ir_acdc_pct,R,R_lo,R_hi,SpO2
+final_1,f01_red.csv,f02_ir.csv,1.768,1.955,0.904,0.865,1.116,87.8
+final_2,f02_red.csv,f03_ir.csv,1.615,1.968,0.820,0.503,1.055,90.1
+final_3,f03_red.csv,f04_ir.csv,1.951,1.436,1.359,0.955,1.704,74.8
+통합,Red 16구간,IR 12구간,1.760,1.831,0.961,0.866,1.108,86.3

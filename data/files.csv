@@ -9,3 +9,11 @@ m03_ir_9V.csv,ir,onoff,,yes,IR 9 V. 배치 조정 후 DC 약 597 mV. 맥박 검�
 m04_red_leak.csv,red,onoff,,yes,Red. 빛이 손가락 옆으로 새서 DC 약 2.8 V (빛 샘 사례)
 m05_red_7V.csv,red,onoff,,yes,Red 7 V. 테이프 차광 후 DC 약 167 mV. 맥박이 잡음과 비슷
 m06_red_7V.csv,red,onoff,,yes,Red 7 V. 테이프 차광 후 배치 조정. DC 약 377 mV. 맥박 검출 성공
+p05_ir_ch1_on.csv,,,,no,IR 측정 중 AFG CH1(Red)도 켜져 있어 전압 수준이 4개(둘 다 꺼짐/Red만/IR만/둘 다). IR만 DC 약 430 mV로 맥박은 뚜렷함
+f01_red.csv,red,onoff,,yes,최종 측정 Red 1회차. 손가락 고정 + 테이프 차광. DC 약 304 mV
+f02_red.csv,red,onoff,,yes,최종 측정 Red 2회차. DC 약 336 mV
+f03_red.csv,red,onoff,,yes,최종 측정 Red 3회차. DC 약 319 mV
+f01_ir.csv,ir,onoff,,no,최종 측정 IR 1회차. 첫 점등 구간 -39 s에 손가락이 움직여 약 60 mV 계단 발생 -> 제외하고 f04_ir로 재측정
+f02_ir.csv,ir,onoff,,yes,최종 측정 IR. DC 약 611 mV. AFG 30 s 주기(15 s 켜짐)
+f03_ir.csv,ir,onoff,,yes,최종 측정 IR. DC 약 615 mV
+f04_ir.csv,ir,onoff,,yes,최종 측정 IR (f01_ir 재측정). DC 약 615 mV

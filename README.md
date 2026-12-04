@@ -13,6 +13,8 @@ SpO₂ = -3.3 R² - 21.1 R + 109.6      (R 0.4 ~ 3.4에서만 사용)
 | 경로 | 내용 |
 |---|---|
 | `src/analyze_ppg.py` | **주 분석 코드.** 구간 나누기 → DC → 맥박수 → AC(4가지 방법) → R, SpO₂, 잡음 표와 그림 |
+| `src/report_figures.py` | 최종 측정(final_*)을 레포트용 그림 두 장과 표로 정리 |
+| `src/make_report_pdf.py` | 최종 결과 표와 그림을 `results/PPG_final_results.pdf` 한 파일로 정리 |
 | `src/sim_filter_stage.py` | 측정 잡음을 그대로 써서, 뒤에 LPF나 AC 증폭단을 달면 R이 어떻게 달라지는지 시뮬레이션 |
 | `src/read_scope.py` | 스코프(RTB2002) 파형을 USB(VISA)로 통째로 읽어 CSV로 저장 (수업 제공 코드) |
 | `src/waveform.py`, `src/filter_example.py` | CSV 읽기, 대역통과 필터, 스펙트럼 (수업 제공 코드) |
@@ -28,6 +30,8 @@ SpO₂ = -3.3 R² - 21.1 R + 109.6      (R 0.4 ~ 3.4에서만 사용)
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\python src\analyze_ppg.py
+.venv\Scripts\python src\report_figures.py
+.venv\Scripts\python src\make_report_pdf.py
 .venv\Scripts\python src\sim_filter_stage.py
 ```
 
@@ -65,17 +69,30 @@ python -m venv .venv
    비교용으로 OFF를 빼지 않은 R(DC = 점등 전압 그대로)도 계산한다.
 6. **잡음**: LED OFF 구간의 0.5–8 Hz, 55–65 Hz, 70 Hz 이상 성분 rms.
 
-## 현재 결과 (예비 측정)
+## 최종 결과
 
-`results/summary.md` 참고. 지금 있는 데이터는 Red와 IR을 **서로 다른 시각, 다른 손가락 배치**에서 쟀기 때문에
-R은 예비값이다. 가장 좋은 짝(pilot_A: m06 Red + m03 IR)은 R ≈ 0.84–1.01, SpO₂ ≈ 85–90 %로
-건강한 성인 기대값(R 0.47–0.63, SpO₂ 95–99 %)보다 R이 크다. 주된 원인으로 보는 것은
+손가락을 한 번 고정한 채로 Red 3회(f01–f03_red)를 잰 뒤 IR 3회(f02–f04_ir)를 연속으로 쟀다.
+f01_ir은 측정 중 손가락이 움직여 제외하고 f04_ir로 다시 쟀다. 자세한 수치는 `results/final_summary.md`,
+표와 그림을 모은 PDF는 [`results/PPG_final_results.pdf`](results/PPG_final_results.pdf).
 
-- Red와 IR의 측정 배치가 달라 DC와 광경로 길이가 다르다.
-- 0.5–8 Hz 잡음이 약 1.2 mV rms로 Red 맥박(약 5 mV 폭)에 비해 작지 않다. 이 잡음은 스코프 설정(V/div,
-  High Res)과 무관해 스코프 앞(센서·전원)에서 생기므로, 뒤에 LPF나 증폭단을 달아도 줄지 않는다
-  (`src/sim_filter_stage.py`).
-- 경험식 계수가 이 센서와 LED 파장에 맞춰 보정된 값이 아니다.
+| | Red AC/DC | IR AC/DC | R | SpO₂ |
+|---|---|---|---|---|
+| 통합 (Red 16구간, IR 12구간) | 1.76 % | 1.83 % | **0.96** (95 % 구간 0.87–1.11) | **약 86 %** |
+| 회차별 (final_1–3) | 1.61–1.95 % | 1.44–1.97 % | 0.82 / 0.90 / 1.36 | 90 / 88 / 75 % |
+
+![최종 파형](results/figures/final_waveforms.png)
+![최종 R](results/figures/final_R.png)
+
+- 맥박은 Red와 IR 모두 모든 점등 구간에서 보이고, 스펙트럼에 기본 주파수(약 72 BPM)와 2배·3배 고조파가 있다.
+- R은 건강한 성인 기대값(0.47–0.63, SpO₂ 95–99 %)보다 크다. 원인으로 보는 것:
+  - 경험식 계수는 상용 센서(660/940 nm LED, 전용 광검출기)에 맞춰 보정된 값이다. 이 실험의 LED 파장과
+    KY-039 포토트랜지스터의 파장별 감도는 이와 달라 같은 혈액에서도 R이 달라진다.
+  - Red 3회를 먼저, IR 3회를 나중에 쟀다. 그 사이 손가락 혈류(맥박 크기)가 바뀌면 R에 그대로 들어간다.
+    IR의 AC/DC가 f02·f03(약 1.96 %)에서 f04(1.44 %)로 줄어든 것이 그 예다. 그래서 회차 짝보다 통합 R을 대표값으로 쓴다.
+  - 0.5–8 Hz 잡음이 약 1.2 mV rms로, Red 맥박(약 5 mV 폭)에 비해 작지 않다. 이 잡음은 스코프 설정과 무관해
+    스코프 앞(센서·전원)에서 생기므로, 뒤에 LPF나 증폭단을 달아도 줄지 않는다(`src/sim_filter_stage.py`).
+
+예비 측정(서로 다른 배치에서 잰 Red와 IR) 결과는 `results/summary.md`의 pilot_* 행에 있다.
 
 ## 참고
 

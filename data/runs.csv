@@ -1,4 +1,7 @@
 run,red,ir,note
+final_1,f01_red.csv,f02_ir.csv,최종: 같은 손가락 배치에서 Red 3회 -> IR 3회 연속 측정
+final_2,f02_red.csv,f03_ir.csv,최종
+final_3,f03_red.csv,f04_ir.csv,최종
 pilot_A,m06_red_7V.csv,m03_ir_9V.csv,예비: 가장 좋은 Red와 IR. 배치가 서로 다름(IR은 차광 전)
 pilot_leak,m04_red_leak.csv,m03_ir_9V.csv,예비: Red 빛 샘 사례
 pilot_weakred,m05_red_7V.csv,m03_ir_9V.csv,예비: Red 신호가 잡음 수준인 사례
