@@ -287,7 +287,7 @@ def write_csv(path, rows):
         w = csv.DictWriter(f, fieldnames=keys)
         w.writeheader()
         for r in rows:
-            w.writerow({k: (f"{x:.4g}" if isinstance(x, (float, np.floating)) else x) for k, x in r.items()})
+            w.writerow({k: (f"{x:.6g}" if isinstance(x, (float, np.floating)) else x) for k, x in r.items()})
 
 
 def pair(run, red, ir):

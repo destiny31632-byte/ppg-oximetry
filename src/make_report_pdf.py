@@ -80,7 +80,7 @@ def main():
         # ---------------------------------------------------- 1쪽: 표
         fig = plt.figure(figsize=A4)
         fig.text(0.06, 0.945, "Red/IR PPG 산소포화도 측정 — 최종 결과", fontsize=17, fontweight="bold")
-        fig.text(0.06, 0.92, "2026-2 바이오전기전자실험 PPG 프로젝트  ·  KY-039 센서 1개, Red/IR LED 번갈아 측정",
+        fig.text(0.06, 0.92, "2026-2 바이오전기전자실험 PPG 프로젝트  ·  KY-039 센서 1개, Red/IR LED를 하나씩 켜서 측정",
                  fontsize=9.5, color="0.35")
 
         pooled = runs[-1]
@@ -113,19 +113,19 @@ def main():
                          f"{float(r['acdc_fund_pct']):.2f}", f"{float(r['hr_bpm']):.0f}",
                          f"{float(r['snr_inband']):.1f}", f"{float(noise[f]['off_rms_0.5-8 Hz_mV']):.2f}"])
         table(fig.add_axes([0.06, 0.33, 0.88, 0.20]),
-              ["파일", "LED", "구간", "DC (mV)", "AC (mV)", "AC/DC (%)", "맥박 (BPM)", "SNR", "잡음 (mV)"], rows,
+              ["파일", "LED", "구간", "DC (mV)", "AC (mV)", "AC/DC (%)", "스펙트럼 맥박", "SNR", "잡음 (mV)"], rows,
               [0.12, 0.08, 0.07, 0.11, 0.11, 0.12, 0.13, 0.09, 0.12])
         fig.text(0.06, 0.315, "AC = 맥박 기본 주파수 ±0.3 Hz 성분의 폭.  SNR = 점등/꺼짐 구간 0.5–8 Hz 성분 비.  "
                  "잡음 = LED 꺼짐 구간 0.5–8 Hz rms", fontsize=8, color="0.35")
 
         fig.text(0.06, 0.275, "3. 측정 조건과 해석", fontsize=12, fontweight="bold")
         notes = (
-            "• 회로: KY-039(IR LED 제거) + Red/IR LED 각 330 Ω, AFG1022 CH1 = Red, CH2 = IR, 센서 Vcc 5 V\n"
+            "• 회로: KY-039(IR LED 분리) + Red LED 2개, IR LED 1개, 각 330 Ω, AFG1022 CH1 = Red, CH2 = IR, 센서 Vcc 5 V\n"
             "• 측정: 손가락을 한 번 고정하고 Red 3회 → IR 3회 연속 측정, 각 120 s (RTB2002, USB로 전체 저장)\n"
-            "• DC = LED 꺼짐 전압 - 켜짐 전압 (바로 앞뒤 꺼짐 구간 기준),  AC = 0.5–8 Hz 대역의 맥박 성분\n"
+            "• DC = LED 꺼짐 전압 - 켜짐 전압 (바로 앞뒤 꺼짐 구간 기준),  AC = 맥박 주파수 ±0.3 Hz 성분의 폭\n"
             "• f01_ir은 측정 중 손가락이 움직여 제외하고 f04_ir로 재측정\n"
             "• R 약 0.96은 건강한 성인 기대값(0.47–0.63)보다 크다. 경험식은 상용 센서(660/940 nm)에 맞춘 값이라\n"
-            "   이 LED·포토트랜지스터 조합에서는 보정이 필요하고, Red와 IR을 약 10분 간격으로 따로 잰 점,\n"
+            "   이 LED·포토트랜지스터 조합에서는 보정이 필요하고, Red와 IR을 약 12분 간격으로 따로 잰 점,\n"
             "   Red 맥박이 잡음의 약 2배 수준인 점도 R을 흔든다 (IR f04의 AC/DC 감소가 final_3의 R을 키움)")
         fig.text(0.06, 0.255, notes, fontsize=9, va="top", linespacing=1.75)
         footer(fig, "1 / 2")

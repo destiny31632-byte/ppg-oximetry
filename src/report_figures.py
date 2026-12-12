@@ -175,8 +175,8 @@ def main():
     with open(OUT / "final_runs.csv", "w", encoding="utf-8-sig") as f:
         f.write("run,red,ir,red_acdc_pct,ir_acdc_pct,R,R_lo,R_hi,SpO2\n")
         for x in table:
-            f.write(f"{x['run']},{x['red']},{x['ir']},{x['red_pct']:.3f},{x['ir_pct']:.3f},{x['R']:.3f},"
-                    f"{x['lo']:.3f},{x['hi']:.3f},{x['spo2']:.1f}\n")
+            f.write(f"{x['run']},{x['red']},{x['ir']},{x['red_pct']:.5f},{x['ir_pct']:.5f},{x['R']:.5f},"
+                    f"{x['lo']:.5f},{x['hi']:.5f},{x['spo2']:.3f}\n")
     L = ["# 최종 측정 결과", "", "자동 생성: `python src/report_figures.py` (AC = 기본파 방법)", "",
          "| 회차 | Red 파일 | IR 파일 | Red AC/DC (%) | IR AC/DC (%) | R | R 범위 | SpO₂ (%) |",
          "|---|---|---|---|---|---|---|---|"]
