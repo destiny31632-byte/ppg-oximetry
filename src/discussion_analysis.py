@@ -434,7 +434,7 @@ def figures(runs, files, on, rows, per_run, main_R, pool, no):
     r = np.linspace(0.3, 1.9, 300)
     a.plot(r, spo2(r), color="k", lw=1.6, label="경험식 (660/940 nm 보정곡선)")
     a.plot(r, theory_spo2(r, 660), color="tab:red", lw=1, ls="--", label="이론 660/940 nm")
-    a.plot(r, theory_spo2(r, 620), color="tab:orange", lw=1.6, ls="--", label="이론 620/940 nm (이번 LED)")
+    a.plot(r, theory_spo2(r, 620), color="tab:orange", lw=1.6, ls="--", label="이론 620/940 nm (Red 620 가정)")
     lo, hi = float(pool["R_lo"]), float(pool["R_hi"])
     a.axvspan(lo, hi, color="tab:green", alpha=0.15, lw=0)
     a.axvline(main_R, color="tab:green", lw=1)

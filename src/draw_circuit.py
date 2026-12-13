@@ -64,7 +64,7 @@ def main():
         wire(ax, (3.7, y), (4.12, y))
         led(ax, 4.3, y, color, name)
         wire(ax, (4.48, y), (5.2, y))
-    ax.text(4.3, 3.72, "약 620 nm", ha="center", fontsize=7.5, color="#b22")
+    ax.text(3.95, 3.72, "620 nm (가정)", ha="center", fontsize=7.5, color="#b22")
     ax.text(4.3, 1.87, "940 nm", ha="center", fontsize=7.5, color="#446")
     ax.add_patch(FancyBboxPatch((-0.15, 1.9), 2.2, 3.95, boxstyle="round,pad=0.02,rounding_size=0.1", fc="none", ec="0.45", lw=1, ls="--"))
     ax.text(-0.05, 5.57, "AFG1022", color="0.3", fontsize=8.5)

@@ -28,9 +28,9 @@
 | m05_red_7V.csv | Red | 7 V | 맥박 약함 | 차광 보강 후 DC 약 167 mV. 맥박이 잡음과 비슷한 크기 |
 | m06_red_7V.csv | Red | 7 V | **성공** | 차광 보강 + 배치 조정. DC 약 380–395 mV |
 | p05_ir_ch1_on.csv | IR | 8.5 V | 사용 안 함 | AFG CH1(Red)도 켜져 있어 전압 수준이 4개 |
-| f01_red.csv | Red | 7–8 V | **최종** | 손가락 고정 + 암막 차광. DC 약 304 mV |
-| f02_red.csv | Red | 7–8 V | **최종** | DC 약 336 mV |
-| f03_red.csv | Red | 7–8 V | **최종** | DC 약 319 mV |
+| f01_red.csv | Red | 7 V | **최종** | 손가락 고정 + 암막 차광. DC 약 304 mV |
+| f02_red.csv | Red | 7 V | **최종** | DC 약 336 mV |
+| f03_red.csv | Red | 7 V | **최종** | DC 약 319 mV |
 | f01_ir.csv | IR | 8.5 V | 사용 안 함 | 첫 점등 구간 −39 s에 손가락이 움직여 약 60 mV 계단 → f04_ir로 재측정 |
 | f02_ir.csv | IR | 8.5 V | **최종** | DC 약 611 mV. AFG 30 s 주기(15 s 켜짐) |
 | f03_ir.csv | IR | 8.5 V | **최종** | DC 약 615 mV |
